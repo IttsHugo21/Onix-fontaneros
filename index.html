@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onix Fontaneros | Servicios de Fontanería en Zaragoza</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light: '#3b82f6', // blue-500
+                            DEFAULT: '#2563eb', // blue-600
+                            dark: '#1d4ed8', // blue-700
+                        },
+                        accent: '#f59e0b' // amber-500
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos adicionales mínimos */
+        .view-section { display: none; }
+        .view-section.active { display: block; animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Ocultar scrollbar en algunas áreas si es necesario */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans flex flex-col min-h-screen">
+
+    <!-- Navegación -->
+    <header class="bg-white shadow-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20">
+                <div class="flex items-center cursor-pointer" onclick="navigateTo('home')">
+                    <i class="fa-solid fa-droplet text-brand text-3xl mr-3"></i>
+                    <span class="font-bold text-2xl tracking-tight text-slate-900">ONIX <span class="text-brand">Fontaneros</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8 items-center">
+                    <a href="#" onclick="navigateTo('home', 'inicio')" class="text-slate-600 hover:text-brand font-medium transition">Inicio</a>
+                    <a href="#" onclick="navigateTo('home', 'servicios')" class="text-slate-600 hover:text-brand font-medium transition">Servicios</a>
+                    <a href="#" onclick="navigateTo('home', 'nosotros')" class="text-slate-600 hover:text-brand font-medium transition">Nosotros</a>
+                    <a href="#" onclick="navigateTo('home', 'contacto')" class="bg-brand text-white px-5 py-2.5 rounded-md font-medium hover:bg-brand-dark transition shadow-sm">Urgencias 24h</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-brand focus:outline-none text-2xl">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#" onclick="navigateTo('home', 'inicio'); closeMobileMenu();" class="block px-3 py-2 text-slate-600 hover:text-brand hover:bg-slate-50 font-medium rounded-md">Inicio</a>
+                <a href="#" onclick="navigateTo('home', 'servicios'); closeMobileMenu();" class="block px-3 py-2 text-slate-600 hover:text-brand hover:bg-slate-50 font-medium rounded-md">Servicios</a>
+                <a href="#" onclick="navigateTo('home', 'nosotros'); closeMobileMenu();" class="block px-3 py-2 text-slate-600 hover:text-brand hover:bg-slate-50 font-medium rounded-md">Nosotros</a>
+                <a href="#" onclick="navigateTo('home', 'contacto'); closeMobileMenu();" class="block px-3 py-2 text-brand font-bold hover:bg-slate-50 rounded-md">Contacto / Urgencias</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- VISTA PRINCIPAL (HOME) -->
+    <!-- ========================================== -->
+    <main id="view-home" class="view-section active flex-grow">
+        
+        <!-- Hero Section -->
+        <section id="inicio" class="relative bg-slate-900 text-white">
+            <div class="absolute inset-0 opacity-40 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1585704032915-c3400ca199e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/80 to-transparent"></div>
+            
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32 lg:py-40">
+                <div class="max-w-2xl">
+                    <span class="text-brand-light font-bold tracking-wider uppercase text-sm mb-4 block">Especialistas en Zaragoza y alrededores</span>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight mb-6">
+                        Soluciones rápidas y efectivas para tu hogar.
+                    </h1>
+                    <p class="text-lg md:text-xl text-slate-300 mb-8 leading-relaxed">
+                        En Onix Fontaneros resolvemos cualquier avería, fuga o instalación con la máxima profesionalidad. Servicio de urgencias 24 horas los 365 días del año.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="navigateTo('home', 'contacto')" class="bg-brand hover:bg-brand-dark text-white font-bold py-3 px-8 rounded-md text-lg text-center transition flex items-center justify-center">
+                            <i class="fa-solid fa-phone mr-2"></i> Llámanos ahora
+                        </button>
+                        <button onclick="navigateTo('home', 'servicios')" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold py-3 px-8 rounded-md text-lg text-center transition">
+                            Ver servicios
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features / Beneficios -->
+        <section class="bg-brand py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-white">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white/20 p-4 rounded-full">
+                            <i class="fa-solid fa-clock text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">Disponibilidad 24/7</h3>
+                            <p class="text-brand-light text-sm text-blue-100">Atención inmediata en urgencias.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white/20 p-4 rounded-full">
+                            <i class="fa-solid fa-user-shield text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">Garantía Onix</h3>
+                            <p class="text-brand-light text-sm text-blue-100">Todos nuestros trabajos están garantizados.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white/20 p-4 rounded-full">
+                            <i class="fa-solid fa-money-bill-wave text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">Presupuesto sin compromiso</h3>
+                            <p class="text-brand-light text-sm text-blue-100">Transparencia desde el primer minuto.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Servicios -->
+        <section id="servicios" class="py-20 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-3xl font-extrabold text-slate-900 sm:text-4xl">Nuestros Servicios</h2>
+                    <p class="mt-4 text-lg text-slate-600">Ofrecemos un catálogo completo de servicios de fontanería tanto para particulares como para empresas e instituciones.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition border border-slate-100 p-8">
+                        <div class="w-14 h-14 bg-blue-50 text-brand rounded-lg flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-wrench"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Reparación de Averías</h3>
+                        <p class="text-slate-600 mb-4">Solucionamos goteras, fugas de agua, roturas de tuberías y humedades de forma rápida y definitiva, minimizando daños en tu hogar.</p>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition border border-slate-100 p-8">
+                        <div class="w-14 h-14 bg-blue-50 text-brand rounded-lg flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-toilet"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Desatascos</h3>
+                        <p class="text-slate-600 mb-4">Servicio profesional de desatascos para fregaderos, lavabos, inodoros y bajantes comunitarias con maquinaria especializada.</p>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition border border-slate-100 p-8">
+                        <div class="w-14 h-14 bg-blue-50 text-brand rounded-lg flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-fire-burner"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Termos y Calentadores</h3>
+                        <p class="text-slate-600 mb-4">Instalación, reparación y mantenimiento de termos eléctricos, calentadores de gas y sistemas de calefacción en general.</p>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition border border-slate-100 p-8">
+                        <div class="w-14 h-14 bg-blue-50 text-brand rounded-lg flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-shower"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Cambio a Plato de Ducha</h3>
+                        <p class="text-slate-600 mb-4">Moderniza tu baño. Sustituimos tu vieja bañera por un plato de ducha antideslizante en tiempo récord y con excelentes acabados.</p>
+                    </div>
+                    <!-- Card 5 -->
+                    <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition border border-slate-100 p-8">
+                        <div class="w-14 h-14 bg-blue-50 text-brand rounded-lg flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-house-crack"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Reformas Integrales</h3>
+                        <p class="text-slate-600 mb-4">Realizamos instalaciones completas de fontanería para obras nuevas o reformas de baños y cocinas, cumpliendo normativas.</p>
+                    </div>
+                    <!-- Card 6 -->
+                    <div class="bg-white rounded-xl shadow-sm hover:shadow-md transition border border-slate-100 p-8">
+                        <div class="w-14 h-14 bg-blue-50 text-brand rounded-lg flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Comunidades de Vecinos</h3>
+                        <p class="text-slate-600 mb-4">Mantenimiento preventivo y correctivo para comunidades: grupos de presión, bajantes, acometidas y cuartos de contadores.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nosotros / Sobre la empresa -->
+        <section id="nosotros" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                    <div class="mb-10 lg:mb-0 rounded-2xl overflow-hidden shadow-xl relative">
+                        <img src="https://images.unsplash.com/photo-1607472586893-edb57cbceb42?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Fontanero trabajando" class="w-full h-auto object-cover">
+                        <div class="absolute bottom-0 right-0 bg-brand text-white p-6 rounded-tl-2xl">
+                            <p class="text-4xl font-extrabold">15+</p>
+                            <p class="text-sm font-medium uppercase tracking-wide">Años de exp.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-slate-900 sm:text-4xl mb-6">Expertos en fontanería en el corazón de Zaragoza</h2>
+                        <p class="text-lg text-slate-600 mb-6">
+                            Onix Fontaneros nació con una misión clara: ofrecer un servicio de fontanería transparente, honesto y de alta calidad técnica a todos los vecinos de Zaragoza y municipios limítrofes.
+                        </p>
+                        <p class="text-lg text-slate-600 mb-8">
+                            Nuestro equipo está formado por técnicos titulados y en constante formación. Entendemos que una avería en casa genera estrés, por eso nuestro compromiso es la rapidez, la limpieza en la zona de trabajo y precios justos sin sorpresas en la factura final.
+                        </p>
+                        
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-brand mt-1 mr-3"></i>
+                                <span class="text-slate-700">Técnicos homologados y asegurados.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-brand mt-1 mr-3"></i>
+                                <span class="text-slate-700">Uso de materiales de primera calidad (cobre, multicapa, PVC de alta resistencia).</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-brand mt-1 mr-3"></i>
+                                <span class="text-slate-700">Factura legal en todos nuestros trabajos con su correspondiente garantía.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto -->
+        <section id="contacto" class="py-20 bg-slate-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-2">
+                        <!-- Contact Info -->
+                        <div class="bg-brand p-10 md:p-16 text-white flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-3xl font-bold mb-4">¿Necesitas un fontanero?</h3>
+                                <p class="text-blue-100 mb-10 text-lg">Ponte en contacto con nosotros. Atendemos urgencias al instante o programamos una visita cuando mejor te venga.</p>
+                                
+                                <div class="space-y-6">
+                                    <div class="flex items-center">
+                                        <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-xl shrink-0">
+                                            <i class="fa-solid fa-phone"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <p class="text-sm text-blue-200">Urgencias y Atención al Cliente</p>
+                                            <p class="text-xl font-bold">+34 976 00 00 00</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-xl shrink-0">
+                                            <i class="fa-solid fa-envelope"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <p class="text-sm text-blue-200">Correo Electrónico</p>
+                                            <p class="text-lg font-bold">contacto@onixfontaneros.es</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-xl shrink-0">
+                                            <i class="fa-solid fa-location-dot"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <p class="text-sm text-blue-200">Oficina Central (Con cita previa)</p>
+                                            <p class="text-lg font-bold">Calle Don Jaime I, 45, 50003 Zaragoza</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-12 pt-8 border-t border-white/20">
+                                <p class="font-medium text-blue-100">Horario de oficina: Lunes a Viernes 8:00 a 19:00.</p>
+                                <p class="font-bold text-white mt-1"><span class="text-accent">Urgencias:</span> 24 horas / 365 días</p>
+                            </div>
+                        </div>
+
+                        <!-- Contact Form -->
+                        <div class="p-10 md:p-16 bg-white">
+                            <h3 class="text-2xl font-bold text-slate-900 mb-6">Solicita Presupuesto</h3>
+                            <form onsubmit="event.preventDefault(); alert('Mensaje enviado. Nos pondremos en contacto contigo pronto.');">
+                                <div class="space-y-4">
+                                    <div>
+                                        <label for="name" class="block text-sm font-medium text-slate-700">Nombre completo</label>
+                                        <input type="text" id="name" class="mt-1 block w-full rounded-md border-gray-300 border p-3 focus:border-brand focus:ring-brand sm:text-sm" placeholder="Juan Pérez" required>
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label for="phone" class="block text-sm font-medium text-slate-700">Teléfono</label>
+                                            <input type="tel" id="phone" class="mt-1 block w-full rounded-md border-gray-300 border p-3 focus:border-brand focus:ring-brand sm:text-sm" placeholder="600 000 000" required>
+                                        </div>
+                                        <div>
+                                            <label for="email" class="block text-sm font-medium text-slate-700">Email</label>
+                                            <input type="email" id="email" class="mt-1 block w-full rounded-md border-gray-300 border p-3 focus:border-brand focus:ring-brand sm:text-sm" placeholder="tu@email.com">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label for="service" class="block text-sm font-medium text-slate-700">Tipo de servicio</label>
+                                        <select id="service" class="mt-1 block w-full rounded-md border-gray-300 border p-3 focus:border-brand focus:ring-brand sm:text-sm">
+                                            <option>Avería urgente</option>
+                                            <option>Desatasco</option>
+                                            <option>Instalación / Reforma</option>
+                                            <option>Termos / Calefacción</option>
+                                            <option>Otro</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="message" class="block text-sm font-medium text-slate-700">Mensaje / Detalles de la avería</label>
+                                        <textarea id="message" rows="4" class="mt-1 block w-full rounded-md border-gray-300 border p-3 focus:border-brand focus:ring-brand sm:text-sm" placeholder="Describe brevemente el problema..."></textarea>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <div class="flex h-5 items-center">
+                                            <input id="privacy" type="checkbox" required class="h-4 w-4 rounded border-gray-300 text-brand focus:ring-brand">
+                                        </div>
+                                        <div class="ml-3 text-sm">
+                                            <label for="privacy" class="font-medium text-slate-700">He leído y acepto la <a href="#" onclick="navigateTo('privacidad')" class="text-brand hover:underline">Política de Privacidad</a>.</label>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="w-full bg-brand hover:bg-brand-dark text-white font-bold py-3 px-4 rounded-md transition shadow-md">
+                                        Enviar Mensaje
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================== -->
+    <!-- VISTAS LEGALES -->
+    <!-- ========================================== -->
+    
+    <!-- Aviso Legal -->
+    <main id="view-aviso" class="view-section flex-grow py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-slate">
+            <h1 class="text-4xl font-bold mb-8">Aviso Legal</h1>
+            
+            <h2 class="text-2xl font-semibold mt-8 mb-4">1. Datos Identificativos</h2>
+            <p>En cumplimiento con el deber de información recogido en artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSICE), a continuación se reflejan los siguientes datos:</p>
+            <ul class="list-disc pl-6 mb-4 space-y-2">
+                <li><strong>Titular del dominio web:</strong> Onix Fontaneros S.L. (en adelante, la Empresa).</li>
+                <li><strong>C.I.F.:</strong> B-12345678</li>
+                <li><strong>Domicilio social:</strong> Calle Don Jaime I, 45, 50003 Zaragoza, España.</li>
+                <li><strong>Correo electrónico de contacto:</strong> contacto@onixfontaneros.es</li>
+                <li><strong>Teléfono:</strong> +34 976 00 00 00</li>
+                <li><strong>Inscripción Registral:</strong> Inscrita en el Registro Mercantil de Zaragoza, Tomo 1234, Folio 56, Sección 8, Hoja Z-78901.</li>
+            </ul>
+
+            <h2 class="text-2xl font-semibold mt-8 mb-4">2. Usuarios</h2>
+            <p>El acceso y/o uso de este portal de la Empresa atribuye la condición de USUARIO, que acepta, desde dicho acceso y/o uso, las Condiciones Generales de Uso aquí reflejadas. Las citadas Condiciones serán de aplicación independientemente de las Condiciones Generales de Contratación que en su caso resulten de obligado cumplimiento.</p>
+
+            <h2 class="text-2xl font-semibold mt-8 mb-4">3. Uso del Portal</h2>
+            <p><em>onixfontaneros.es</em> proporciona el acceso a multitud de informaciones, servicios, programas o datos (en adelante, "los contenidos") en Internet pertenecientes a la Empresa o a sus licenciantes a los que el USUARIO pueda tener acceso. El USUARIO asume la responsabilidad del uso del portal.</p>
+            <p>El USUARIO se compromete a hacer un uso adecuado de los contenidos y servicios que la Empresa ofrece a través de su portal y con carácter enunciativo pero no limitativo, a no emplearlos para (i) incurrir en actividades ilícitas, ilegales o contrarias a la buena fe y al orden público; (ii) provocar daños en los sistemas físicos y lógicos de la Empresa, de sus proveedores o de terceras personas.</p>
+
+            <h2 class="text-2xl font-semibold mt-8 mb-4">4. Propiedad Intelectual e Industrial</h2>
+            <p>La Empresa por sí o como cesionaria, es titular de todos los derechos de propiedad intelectual e industrial de su página web, así como de los elementos contenidos en la misma (a título enunciativo, imágenes, sonido, audio, vídeo, software o textos; marcas o logotipos, combinaciones de colores, estructura y diseño, etc.), titularidad de la Empresa o bien de sus licenciantes. Quedan expresamente prohibidas la reproducción, la distribución y la comunicación pública, incluida su modalidad de puesta a disposición, de la totalidad o parte de los contenidos de esta página web, con fines comerciales, en cualquier soporte y por cualquier medio técnico, sin la autorización expresa de la Empresa.</p>
+
+            <h2 class="text-2xl font-semibold mt-8 mb-4">5. Exclusión de Garantías y Responsabilidad</h2>
+            <p>La Empresa no se hace responsable, en ningún caso, de los daños y perjuicios de cualquier naturaleza que pudieran ocasionar, a título enunciativo: errores u omisiones en los contenidos, falta de disponibilidad del portal o la transmisión de virus o programas maliciosos o lesivos en los contenidos, a pesar de haber adoptado todas las medidas tecnológicas necesarias para evitarlo.</p>
+
+            <h2 class="text-2xl font-semibold mt-8 mb-4">6. Modificaciones</h2>
+            <p>La Empresa se reserva el derecho de efectuar sin previo aviso las modificaciones que considere oportunas en su portal, pudiendo cambiar, suprimir o añadir tanto los contenidos y servicios que se presten a través de la misma como la forma en la que éstos aparezcan presentados o localizados en su portal.</p>
+
+            <h2 class="text-2xl font-semibold mt-8 mb-4">7. Legislación Aplicable y Jurisdicción</h2>
+            <p>La relación entre la Empresa y el USUARIO se regirá por la normativa española vigente y cualquier controversia se someterá a los Juzgados y tribunales de la ciudad de Zaragoza.</p>
+        </div>
+    </main>
+
+    <!-- Política de Privacidad -->
+    <main id="view-privacidad" class="view-section flex-grow py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-slate">
+            <h1 class="text-4xl font-bold mb-8">Política de Privacidad</h1>
+            
+            <p>En Onix Fontaneros S.L., estamos comprometidos con la protección de la privacidad y el uso correcto de los datos personales que tratamos y que nos facilites, tanto online como de forma presencial. Por favor, lee atentamente esta política.</p>
+
+            <h2 class="text-2xl font-semibold mt-8 mb-4">1. Responsable del Tratamiento</h2>
+            <p>Tus datos personales serán tratados por:</p>
+            <ul class="list-disc pl-6 mb-4 space-y-2">
+                <li><strong>Identidad:</strong> Onix Fontaneros S.L.</li>
+                <li><strong>C.I.F.:</strong> B-12345678</li>
+                <li><strong>Dirección Postal:</strong> Calle Don Jaime I, 45, 50003 Zaragoza</li>
+                <li><strong>Teléfono:</strong> +34 976 00 00 00</li>
+                <li><strong>Correo electrónico:</strong> privacidad@onixfontaneros.es</li>
+            </ul>
+
+            <h2 class="text-2xl font-semibold mt-8 mb-4">2. Finalidad del Tratamiento</h2>
+            <p>Los datos aportados por usted son necesarios para poder prestarle con todas las garantías el servicio solicitado. Las finalidades son:</p>
+            <ul class="list-disc pl-6 mb-4 space-y-2">
+                <li>Gestionar la solicitud de servicios de fontanería, elaboración de presupuestos y posterior facturación.</li>
+                <li>Atender consultas y responder a las solicitudes recibidas a través de nuestro formulario de contacto.</li>
+                <li>Cumplir con las obligaciones legales aplicables a la empresa.</li>
+            </ul>
+            <p>Los datos personales proporcionados se conservarán mientras se mantenga la relación comercial o durante los años necesarios para cumplir con las obligaciones legales, así como hasta que prescriban las posibles responsabilidades derivadas de dicha relación.</p>
+
+            <h2 class="text-2xl font-semibold mt-8 mb-4">3. Legitimación del Tratamiento</h2>
+            <p>La base legal para el tratamiento de sus datos es:</p>
+            <ul class="list-disc pl-6 mb-4 space-y-2">
+                <li><strong>Ejecución de un contrato:</strong> Para la prestación de los servicios de fontanería solicitados.</li>
+                <li><strong>Consentimiento del interesado:</strong> Cuando nos envías un mensaje a través del formulario de contacto web. Tienes derecho a retirar tu consentimiento en cualquier momento.</li>
+                <li><strong>Obligación legal:</strong> Para la emisión de facturas y cumplimiento de normativas fiscales vigentes.</li>
+            </ul>
+
+            <h2 class="text-2xl font-semibold mt-8 mb-4">4. Destinatarios de los datos</h2>
+            <p>Tus datos no se cederán a terceros, salvo obligación legal. No obstante, para la correcta prestación de los servicios (por ejemplo, asesoría fiscal, servicios de hosting web), es posible que terceros proveedores de servicios tengan acceso a tus datos, siempre bajo un contrato de encargado de tratamiento que garantiza un nivel adecuado de protección.</p>
+
+            <h2 class="text-2xl font-semibold mt-8 mb-4">5. Derechos de los Interesados (Derechos ARCO+)</h2>
+            <p>Cualquier persona tiene derecho a obtener confirmación sobre si en Onix Fontaneros S.L. estamos tratando datos personales que le conciernan, o no. Tienes derecho a:</p>
+            <ul class="list-disc pl-6 mb-4 space-y-2">
+                <li>Acceder a tus datos personales.</li>
+                <li>Solicitar la rectificación de los datos inexactos.</li>
+                <li>Solicitar su supresión cuando, entre otros motivos, los datos ya no sean necesarios para los fines que fueron recogidos.</li>
+                <li>Solicitar la limitación del tratamiento de tus datos, en cuyo caso únicamente los conservaremos para el ejercicio o la defensa de reclamaciones.</li>
+                <li>Oponerte al tratamiento de tus datos.</li>
+                <li>La portabilidad de los datos.</li>
+            </ul>
+            <p>Para ejercer estos derechos, debes enviar una solicitud escrita, adjuntando una copia de tu DNI o documento equivalente, a la dirección postal o electrónica indicada en el punto 1. Asimismo, te informamos de que tienes derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (AEPD) si consideras que no se ha atendido convenientemente el ejercicio de tus derechos.</p>
+        </div>
+    </main>
+
+    <!-- Política de Cookies -->
+    <main id="view-cookies" class="view-section flex-grow py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 prose prose-slate">
+            <h1 class="text-4xl font-bold mb-8">Política de Cookies</h1>
+            
+            <p>Esta política de cookies tiene por finalidad informar de manera clara y precisa sobre las cookies que se utilizan en la página web de Onix Fontaneros S.L. (en adelante, el "Sitio Web").</p>
+
+            <h2 class="text-2xl font-semibold mt-8 mb-4">1. ¿Qué son las cookies?</h2>
+            <p>Una cookie es un pequeño archivo de texto que los sitios web instalan en el ordenador o el dispositivo móvil de los usuarios que los visitan. Las cookies hacen posible que la página web recuerde las acciones y preferencias del usuario (identificador de inicio de sesión, idioma, tamaño de letra y otras preferencias de visualización), para que este no tenga que volver a configurarlos cuando regrese al sitio o navegue por sus páginas.</p>
+
+            <h2 class="text-2xl font-semibold mt-8 mb-4">2. Tipos de cookies utilizadas en esta web</h2>
+            <p>Nuestro Sitio Web utiliza los siguientes tipos de cookies:</p>
+            
+            <h3 class="text-xl font-medium mt-4">2.1. Según la entidad que las gestiona:</h3>
+            <ul class="list-disc pl-6 mb-4 space-y-2">
+                <li><strong>Cookies propias:</strong> Son aquellas que se envían a tu equipo desde nuestros propios equipos o dominios y desde el que prestamos el servicio que nos solicitas.</li>
+                <li><strong>Cookies de terceros:</strong> Son aquellas que se envían a tu equipo desde un equipo o dominio que no es gestionado por nosotros, sino por otra entidad colaboradora.</li>
+            </ul>
+
+            <h3 class="text-xl font-medium mt-4">2.2. Según su finalidad:</h3>
+            <ul class="list-disc pl-6 mb-4 space-y-2">
+                <li><strong>Cookies técnicas (Necesarias):</strong> Son aquellas que permiten al usuario la navegación a través de la página web y la utilización de las diferentes opciones o servicios que en ella existen, como, por ejemplo, controlar el tráfico, identificar la sesión o guardar el estado del banner de cookies.</li>
+                <li><strong>Cookies de análisis:</strong> Son aquellas que nos permiten el seguimiento y análisis del comportamiento de los usuarios de los sitios web a los que están vinculadas. (Ej. Google Analytics).</li>
+            </ul>
+
+            <h2 class="text-2xl font-semibold mt-8 mb-4">3. Gestión de las Cookies</h2>
+            <p>Puedes permitir, bloquear o eliminar las cookies instaladas en tu equipo mediante la configuración de las opciones del navegador instalado en tu ordenador. A continuación, te ofrecemos enlaces en los que encontrarás información sobre cómo puedes configurar tus preferencias en los principales navegadores:</p>
+            <ul class="list-disc pl-6 mb-4 space-y-2">
+                <li><a href="https://support.google.com/chrome/answer/95647?hl=es" target="_blank" rel="nofollow" class="text-brand hover:underline">Google Chrome</a></li>
+                <li><a href="https://support.mozilla.org/es/kb/habilitar-y-deshabilitar-cookies-sitios-web-rastrear-preferencias" target="_blank" rel="nofollow" class="text-brand hover:underline">Mozilla Firefox</a></li>
+                <li><a href="https://support.microsoft.com/es-es/help/4468242/microsoft-edge-browsing-data-and-privacy-microsoft-privacy" target="_blank" rel="nofollow" class="text-brand hover:underline">Microsoft Edge</a></li>
+                <li><a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="nofollow" class="text-brand hover:underline">Safari</a></li>
+            </ul>
+            <p>Ten en cuenta que si desactivas las cookies técnicas, es posible que el sitio web no funcione correctamente.</p>
+
+            <h2 class="text-2xl font-semibold mt-8 mb-4">4. Modificaciones en la Política de Cookies</h2>
+            <p>Es posible que actualicemos la Política de Cookies de nuestro Sitio Web, por ello te recomendamos revisar esta política cada vez que accedas a nuestro Sitio Web con el objetivo de estar adecuadamente informado sobre cómo y para qué usamos las cookies.</p>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- FOOTER -->
+    <!-- ========================================== -->
+    <footer class="bg-slate-900 text-slate-300 pt-16 pb-8 border-t-4 border-brand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-12 mb-12">
+                
+                <div class="lg:col-span-1">
+                    <div class="flex items-center mb-4">
+                        <i class="fa-solid fa-droplet text-brand text-2xl mr-2"></i>
+                        <span class="font-bold text-xl tracking-tight text-white">ONIX <span class="text-brand">Fontaneros</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 mb-6">
+                        Tu empresa de fontanería de confianza en Zaragoza. Rápidos, profesionales y con garantía por escrito en todos nuestros trabajos.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Servicios Destacados</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" onclick="navigateTo('home', 'servicios')" class="hover:text-brand transition">Urgencias 24h</a></li>
+                        <li><a href="#" onclick="navigateTo('home', 'servicios')" class="hover:text-brand transition">Desatascos profesionales</a></li>
+                        <li><a href="#" onclick="navigateTo('home', 'servicios')" class="hover:text-brand transition">Reparación de fugas</a></li>
+                        <li><a href="#" onclick="navigateTo('home', 'servicios')" class="hover:text-brand transition">Cambio de bañera por ducha</a></li>
+                        <li><a href="#" onclick="navigateTo('home', 'servicios')" class="hover:text-brand transition">Instalación de termos</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" onclick="navigateTo('aviso')" class="hover:text-brand transition">Aviso Legal</a></li>
+                        <li><a href="#" onclick="navigateTo('privacidad')" class="hover:text-brand transition">Política de Privacidad</a></li>
+                        <li><a href="#" onclick="navigateTo('cookies')" class="hover:text-brand transition">Política de Cookies</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Zonas de actuación</h4>
+                    <p class="text-sm text-slate-400 mb-2">Zaragoza capital, Utebo, Cuarte de Huerva, Cadrete, María de Huerva, Villanueva de Gállego y polígonos industriales de la zona.</p>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm text-slate-500">
+                    &copy; <span id="current-year"></span> Onix Fontaneros S.L. Todos los derechos reservados.
+                </p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="text-slate-500 hover:text-white transition"><i class="fa-brands fa-facebook text-xl"></i></a>
+                    <a href="#" class="text-slate-500 hover:text-white transition"><i class="fa-brands fa-instagram text-xl"></i></a>
+                    <a href="#" class="text-slate-500 hover:text-white transition"><i class="fa-brands fa-whatsapp text-xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- BANNER DE COOKIES (Primera capa LSSI/RGPD) -->
+    <!-- ========================================== -->
+    <div id="cookie-banner" class="fixed bottom-0 left-0 w-full bg-slate-900 border-t border-slate-700 shadow-2xl z-50 transform translate-y-full transition-transform duration-500 ease-in-out">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="text-sm text-slate-300 md:w-2/3">
+                    <p class="mb-2"><strong class="text-white text-base">Uso de cookies</strong></p>
+                    <p>Utilizamos cookies propias y de terceros para fines técnicos (que permiten el correcto funcionamiento de la web) y para analizar el tráfico de forma anónima. Puedes aceptar todas las cookies pulsando el botón "Aceptar", rechazarlas o ver más detalles en nuestra política. Si continúas navegando sin interactuar, consideraremos que no aceptas su instalación.</p>
+                </div>
+                <div class="flex flex-wrap gap-3 md:w-1/3 justify-end">
+                    <button onclick="navigateTo('cookies');" class="px-4 py-2 text-sm font-medium text-slate-300 hover:text-white underline transition">
+                        Más información
+                    </button>
+                    <button onclick="rejectCookies()" class="px-5 py-2 text-sm font-medium bg-slate-700 text-white rounded hover:bg-slate-600 transition">
+                        Rechazar
+                    </button>
+                    <button onclick="acceptCookies()" class="px-5 py-2 text-sm font-medium bg-brand text-white rounded hover:bg-brand-dark shadow transition">
+                        Aceptar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT (Lógica SPA y Cookies)          -->
+    <!-- ========================================== -->
+    <script>
+        // Actualizar año copyright
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Control del menú móvil
+        const btnMenu = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        btnMenu.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // Sistema de navegación (Single Page)
+        function navigateTo(viewId, sectionId = null) {
+            // Ocultar todas las vistas
+            const views = document.querySelectorAll('.view-section');
+            views.forEach(view => {
+                view.classList.remove('active');
+            });
+
+            // Mostrar la vista seleccionada
+            const targetView = document.getElementById('view-' + viewId);
+            if(targetView) {
+                targetView.classList.add('active');
+            }
+
+            // Scroll a la parte superior de la página o a una sección específica
+            if (sectionId && viewId === 'home') {
+                // Pequeño timeout para permitir que la vista se haga display:block antes de buscar el elemento
+                setTimeout(() => {
+                    const section = document.getElementById(sectionId);
+                    if (section) {
+                        // Offset para el header fijo
+                        const headerOffset = 80;
+                        const elementPosition = section.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                        
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: "smooth"
+                        });
+                    }
+                }, 50);
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Lógica del Banner de Cookies
+        document.addEventListener("DOMContentLoaded", function() {
+            // Comprobar si ya hay una decisión guardada en localStorage
+            const cookieDecision = localStorage.getItem('onix_cookies_decision');
+            const banner = document.getElementById('cookie-banner');
+            
+            if (!cookieDecision) {
+                // Si no hay decisión, mostrar banner con animación tras 1 segundo
+                setTimeout(() => {
+                    banner.classList.remove('translate-y-full');
+                }, 1000);
+            }
+        });
+
+        function acceptCookies() {
+            localStorage.setItem('onix_cookies_decision', 'accepted');
+            hideCookieBanner();
+            // Aquí iría el código para inicializar Analytics u otros scripts de terceros
+            console.log("Cookies analíticas y de terceros aceptadas.");
+        }
+
+        function rejectCookies() {
+            localStorage.setItem('onix_cookies_decision', 'rejected');
+            hideCookieBanner();
+            console.log("Cookies rechazadas. Solo se usarán técnicas.");
+        }
+
+        function hideCookieBanner() {
+            const banner = document.getElementById('cookie-banner');
+            banner.classList.add('translate-y-full');
+        }
+    </script>
+</body>
+</html>
